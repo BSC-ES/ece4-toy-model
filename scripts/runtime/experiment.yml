@@ -1,0 +1,7 @@
+- base.context:
+    experiment:
+      run_dir: "{{ scratch }}/.out/runs"
+      schedule:
+        all: |
+          DTSTART:20000101
+          RRULE:FREQ=MONTHLY;INTERVAL=1

@@ -1,0 +1,18 @@
+- when: toy.execution == "slurm"
+  hpc.slurm.sbatch:
+    account: "{{ job.slurm.sbatch.opts.account }}"
+    qos: "{{ job.slurm.sbatch.opts.qos }}"
+    partition: "{{ job.slurm.sbatch.opts.partition }}"
+    time: "{{ job.slurm.sbatch.opts.time }}"
+    job-name: "{{ job.slurm.sbatch.opts['job-name'] }}"
+    output: "{{ job.slurm.sbatch.opts.output }}"
+    nodes: 1
+    ntasks: 1
+    cpus-per-task: 1
+
+- base.command:
+    name: python
+    args:
+      - "{{ experiment.base_dir }}/toy_ecearth/run.py"
+      - "{{ se.cli.cwd }}/autolb-allocation.yml"
+      - "{{ experiment.run_dir }}"

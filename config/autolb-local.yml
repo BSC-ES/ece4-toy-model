@@ -1,0 +1,25 @@
+# Copy this file and replace the two absolute paths before use.
+components:
+  balanced: [oifs, nemo]
+component_nthreads:
+  oifs: 4
+platform:
+  cores_per_node: 112
+packing_rules:
+  layout: heterogeneous
+  per_node:
+    idle: 1
+scalability:
+  min_nodes: 4
+  max_nodes: 6
+  members: 3
+balancing:
+  method: function_fit
+  members: 1
+  iterations: 1
+  optimizer_samples: 1000
+scriptengine:
+  conda_prefix: /ABSOLUTE/PATH/TO/SCRIPTENGINE-ENV
+  project_root: /ABSOLUTE/PATH/TO/ECEARTH4-TOY-MODEL
+  platform_file: scripts/platforms/local.yml
+  experiment_config: scripts/runtime/experiment.yml

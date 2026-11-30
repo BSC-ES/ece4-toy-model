@@ -1,0 +1,31 @@
+# Copy this file and replace the host, paths and scheduler options before use.
+components:
+  balanced: [oifs, nemo]
+component_nthreads:
+  oifs: 4
+platform:
+  cores_per_node: 112
+packing_rules:
+  layout: heterogeneous
+  per_node:
+    idle: 1
+scalability:
+  min_nodes: 4
+  max_nodes: 6
+  members: 3
+balancing:
+  method: function_fit
+  members: 1
+  iterations: 1
+  optimizer_samples: 1000
+scriptengine:
+  remote_host: YOUR-HPC-HOST
+  conda_prefix: /ABSOLUTE/REMOTE/PATH/TO/SCRIPTENGINE-ENV
+  project_root: /ABSOLUTE/REMOTE/PATH/TO/ECEARTH4-TOY-MODEL
+  platform_file: scripts/platforms/slurm.yml
+  experiment_config: scripts/runtime/experiment.yml
+  slurm:
+    account: YOUR-ACCOUNT
+    qos: YOUR-QOS
+    partition: YOUR-PARTITION
+    wallclock_min: "10"

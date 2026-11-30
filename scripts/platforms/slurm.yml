@@ -1,0 +1,3 @@
+- base.context:
+    toy:
+      execution: slurm
