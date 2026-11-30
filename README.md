@@ -60,9 +60,12 @@ SCRIPTENGINE_SE=/path/to/toy-env/bin/se python -m pytest tests
 
 The illustrative curves are copied from the earlier ToyModel repository at
 commit `741d0d68ca63a28249e9854de10108c4056cb79d`, with the user's permission.
-A synthetic one-rank point was added by linear scaling from the first original
-point. They do not describe real models. Values outside the declared rank range
-are rejected.
+The four `COMP1`–`COMP4` CSVs are unchanged. By default, OpenIFS uses `COMP1`
+and NEMO uses `COMP2`. Set `toy.oifs_curve` and `toy.nemo_curve` to integers
+from 1 to 4 in the ScriptEngine platform YAML to choose another pair.
+Below 112 ranks, throughput scales linearly from the origin to the first CSV
+point. Above 2800 ranks, the model rejects the allocation. These curves do not
+describe real models.
 
 At each coupling step the components execute concurrently. Their useful times
 come from the curves; coupled elapsed time is the maximum useful time plus a

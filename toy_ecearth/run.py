@@ -16,7 +16,7 @@ else:
     from toy_ecearth.timeline import interpolate_curve, write_timelines
 
 
-def run(allocation: Path, run_dir: Path) -> None:
+def run(allocation: Path, run_dir: Path, oifs_curve: int = 1, nemo_curve: int = 2) -> None:
     payload = yaml.safe_load(allocation.read_text(encoding="utf8"))
     context = payload[0]["base.context"]
     groups = context["job"]["groups"]
@@ -36,7 +36,8 @@ def run(allocation: Path, run_dir: Path) -> None:
     if not isinstance(threads, int) or threads <= 0:
         raise ValueError("OpenIFS threads must be a positive integer")
     curves = Path(__file__).resolve().parents[1] / "curves"
-    files = {"OpenIFS": curves / "openifs.csv", "oceanx": curves / "nemo.csv"}
+    files = {"OpenIFS": curves / f"COMP{oifs_curve}_scalability.csv",
+             "oceanx": curves / f"COMP{nemo_curve}_scalability.csv"}
     lucia_ranks = {"OpenIFS": ranks["oifs"], "oceanx": ranks["nemo"]}
     speeds = {name: interpolate_curve(files[name], count) for name, count in lucia_ranks.items()}
     log = run_dir / "log" / "001"
@@ -45,6 +46,7 @@ def run(allocation: Path, run_dir: Path) -> None:
     scenario = {
         "model": "ecearth4-toy-model",
         "timing": "virtual",
+        "curve_files": {name: path.name for name, path in files.items()},
         "curve_sha256": {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()},
         "generator_sha256": {
             path.name: hashlib.sha256(path.read_bytes()).hexdigest()
@@ -72,8 +74,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("allocation", type=Path)
     parser.add_argument("run_dir", type=Path)
+    parser.add_argument("--oifs-curve", type=int, choices=range(1, 5), default=1)
+    parser.add_argument("--nemo-curve", type=int, choices=range(1, 5), default=2)
     args = parser.parse_args()
-    run(args.allocation, args.run_dir)
+    run(args.allocation, args.run_dir, args.oifs_curve, args.nemo_curve)
 
 
 if __name__ == "__main__":

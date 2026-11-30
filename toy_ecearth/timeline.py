@@ -25,8 +25,10 @@ def interpolate_curve(path: Path, ranks: int) -> float:
     counts, speeds = zip(*rows)
     if any(a >= b for a, b in zip(counts, counts[1:])):
         raise ValueError(f"curve ranks must be strictly increasing: {path}")
-    if ranks < counts[0] or ranks > counts[-1]:
-        raise ValueError(f"rank count {ranks} is outside curve range {counts[0]}..{counts[-1]}: {path}")
+    if ranks <= 0 or ranks > counts[-1]:
+        raise ValueError(f"rank count {ranks} is outside curve range 1..{counts[-1]}: {path}")
+    if ranks < counts[0]:
+        return speeds[0] * ranks / counts[0]
     return float(np.interp(ranks, counts, speeds))
 
 

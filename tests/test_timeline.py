@@ -13,9 +13,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_curve_interpolation_and_bounds():
-    curve = ROOT / "curves" / "openifs.csv"
-    assert interpolate_curve(curve, 48) == 3.23
-    assert interpolate_curve(curve, 72) == pytest.approx((3.23 + 6.07) / 2)
+    curve = ROOT / "curves" / "COMP1_scalability.csv"
+    assert interpolate_curve(curve, 56) == 1.5
+    assert interpolate_curve(curve, 112) == 3.0
+    assert interpolate_curve(curve, 168) == pytest.approx(5.5)
+    with pytest.raises(ValueError, match="outside curve range"):
+        interpolate_curve(curve, 2801)
     with pytest.raises(ValueError, match="outside curve range"):
         interpolate_curve(curve, 0)
 

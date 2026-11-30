@@ -16,3 +16,7 @@
       - "{{ experiment.base_dir }}/toy_ecearth/run.py"
       - "{{ se.cli.cwd }}/autolb-allocation.yml"
       - "{{ experiment.run_dir }}"
+      - --oifs-curve
+      - "{{ toy.oifs_curve | default(1) }}"
+      - --nemo-curve
+      - "{{ toy.nemo_curve | default(2) }}"
