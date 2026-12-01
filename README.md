@@ -6,14 +6,17 @@ do not measure real model or HPC performance.
 
 ## Quickstart
 
-Set up the model environment on the execution host (local or HPC), separate
-from the AutoLB environment:
+Install ScriptEngine in a Python environment on the host that runs the ToyModel:
+your local machine for local runs, or the HPC host for Slurm runs.
 
 ```sh
-python -m venv /path/to/toy-env
-/path/to/toy-env/bin/pip install 'scriptengine==1.2.0' \
-  scriptengine-tasks-hpc numpy xarray scipy pyyaml netCDF4
+python -m venv ~/toy-env
+~/toy-env/bin/pip install 'scriptengine==1.2.0' scriptengine-tasks-hpc numpy xarray scipy pyyaml netCDF4
 ```
+
+Set `scriptengine.conda_prefix` to the absolute path of `~/toy-env` on that host.
+Despite the field name, a `venv` works; Conda is not required. Lucia runs in the
+separate AutoLB environment.
 
 Run the commands below from the AutoLB checkout with its environment active.
 Each workflow writes `measurements.csv` and `final_report.pdf` in the directory
@@ -27,8 +30,7 @@ Use an AutoLB version with local ScriptEngine support. Copy
 The profile uses virtual nodes and ranks; it does not reserve physical cores.
 
 ```sh
-python -m src.cli.run_ece4_scriptengine --case ece4-scriptengine \
-  --config /path/to/autolb-local.yml --state /path/to/local-study.json
+python -m src.cli.run_ece4_scriptengine --case ece4-scriptengine --config /path/to/autolb-local.yml --state /path/to/local-study.json
 ```
 
 ### Remote HPC (Slurm)
@@ -39,8 +41,7 @@ Slurm account, QoS, and partition. Each Slurm job requests one node and one CPU;
 model nodes and ranks are virtual.
 
 ```sh
-python -m src.cli.run_ece4_scriptengine --case ece4-scriptengine \
-  --config /path/to/autolb-slurm.yml --state /path/to/remote-study.json
+python -m src.cli.run_ece4_scriptengine --case ece4-scriptengine --config /path/to/autolb-slurm.yml --state /path/to/remote-study.json
 ```
 
 ## Curves and accounting
@@ -52,6 +53,5 @@ OpenIFS uses `COMP1` and NEMO uses `COMP2` by default. To choose another curve
 ## Tests
 
 ```sh
-LUCIA_SCRIPT=/path/to/lucia_lite_v2.py \
-SCRIPTENGINE_SE=/path/to/toy-env/bin/se python -m pytest tests
+LUCIA_SCRIPT=/path/to/lucia_lite_v2.py SCRIPTENGINE_SE=~/toy-env/bin/se python -m pytest tests
 ```
