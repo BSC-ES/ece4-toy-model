@@ -1,8 +1,22 @@
 # EC-Earth 4 ToyModel
 
-A synthetic, concurrent virtual-time model for exercising AutoLB's direct
-ScriptEngine workflow. It does not run EC-Earth, MPI, or OASIS. Its results
-do not measure real model or HPC performance.
+The ToyModel emulates EC-Earth 4 performance metrics to test AutoLB's direct
+ScriptEngine workflow without running EC-Earth, MPI, or OASIS.
+
+## How it works
+
+Predefined fictitious scaling curves in [`curves/`](curves/) drive the virtual
+execution of OpenIFS and NEMO. The ToyModel generates NetCDF timelines, which
+Lucia Lite can inspect to compute SYPD, CHSY, and coupling cost. These metrics
+are synthetic, not measurements of real model or HPC performance.
+
+AutoLB treats the model as a black box: it uses the same ScriptEngine workflow
+and Lucia Lite processing as for a real model. The ToyModel writes an
+`autolb-provenance.json` file so AutoLB versions with provenance support can
+label the results as synthetic without changing how they run the model.
+
+OpenIFS uses `COMP1` and NEMO uses `COMP2` by default. To choose another curve
+(`COMP1`–`COMP4`), set `toy.oifs_curve` or `toy.nemo_curve` in the ScriptEngine platform YAML.
 
 ## Quickstart
 
@@ -43,12 +57,6 @@ model nodes and ranks are virtual.
 ```sh
 python -m src.cli.run_ece4_scriptengine --case ece4-scriptengine --config /path/to/ecearth4-toy-model-remote.yml --state /path/to/remote-study.json
 ```
-
-## Curves and accounting
-
-Predefine fictitious scaling curves as CSV files in [`curves/`](curves/).
-OpenIFS uses `COMP1` and NEMO uses `COMP2` by default. To choose another curve
-(`COMP1`–`COMP4`), set `toy.oifs_curve` or `toy.nemo_curve` in the ScriptEngine platform YAML.
 
 ## Tests
 
