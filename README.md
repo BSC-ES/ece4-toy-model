@@ -39,23 +39,23 @@ beside its state file (for example, `local-study/` for `local-study.json`).
 ### Local
 
 Use an AutoLB version with local ScriptEngine support. Copy
-`config/ecearth4-toy-model-local.yml` from this repository and set `project_root` and
+`config/ece4-toy-model-local.yml` from this repository and set `project_root` and
 `conda_prefix` to the absolute paths of this checkout and the model environment.
 The profile uses virtual nodes and ranks; it does not reserve physical cores.
 
 ```sh
-python -m src.cli.run_ece4_scriptengine --case ece4-scriptengine --config /path/to/ecearth4-toy-model-local.yml --state /path/to/local-study.json
+python -m src.cli.run_ece4_scriptengine --case ece4-scriptengine --config /path/to/ece4-toy-model-local.yml --state /path/to/local-study.json
 ```
 
 ### Remote HPC (Slurm)
 
 Place this repository on the HPC host. Copy
-`config/ecearth4-toy-model-remote.yml` to the AutoLB host and set the SSH host, remote `project_root` and `conda_prefix`, and
+`config/ece4-toy-model-remote.yml` to the AutoLB host and set the SSH host, remote `project_root` and `conda_prefix`, and
 Slurm account, QoS, and partition. Each Slurm job requests one node and one CPU;
 model nodes and ranks are virtual.
 
 ```sh
-python -m src.cli.run_ece4_scriptengine --case ece4-scriptengine --config /path/to/ecearth4-toy-model-remote.yml --state /path/to/remote-study.json
+python -m src.cli.run_ece4_scriptengine --case ece4-scriptengine --config /path/to/ece4-toy-model-remote.yml --state /path/to/remote-study.json
 ```
 
 ## Tests
