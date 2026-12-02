@@ -63,3 +63,7 @@ python -m src.cli.run_ece4_scriptengine --case ece4-scriptengine --config /path/
 ```sh
 LUCIA_SCRIPT=/path/to/lucia_lite_v2.py SCRIPTENGINE_SE=~/toy-env/bin/se python -m pytest tests
 ```
+
+## License
+
+The ToyModel is licensed under the [GNU General Public License, version 3](LICENSE).
