@@ -38,7 +38,8 @@ beside its state file (for example, `local-study/` for `local-study.json`).
 
 ### Local
 
-Use an AutoLB version with local ScriptEngine support. Copy
+Use [AutoLB `main`](https://github.com/BSC-ES/auto-load-balance) at commit
+`cd43bc6` or later. Copy
 `config/ece4-toy-model-local.yml` from this repository and set `project_root` and
 `conda_prefix` to the absolute paths of this checkout and the model environment.
 The profile uses virtual nodes and ranks; it does not reserve physical cores.
