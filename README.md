@@ -32,9 +32,10 @@ Set `scriptengine.conda_prefix` to the absolute path of `~/toy-env` on that host
 Despite the field name, a `venv` works; Conda is not required. Lucia runs in the
 separate AutoLB environment.
 
-Run the commands below from the AutoLB checkout with its environment active.
-Each workflow writes `measurements.csv` and `final_report.pdf` in the directory
-beside its state file (for example, `local-study/` for `local-study.json`).
+[Install AutoLB](https://auto-load-balance.readthedocs.io/en/latest/user-guide.html#install-autolb)
+and activate its environment. Run the commands below from the AutoLB checkout.
+Find `measurements.csv` and `final_report.pdf` under `state/` inside the chosen
+output directory (for example, `local-study/state/`).
 
 ### Local
 
@@ -45,7 +46,7 @@ Use [AutoLB `main`](https://github.com/BSC-ES/auto-load-balance) at commit
 The profile uses virtual nodes and ranks; it does not reserve physical cores.
 
 ```sh
-python -m src.cli.run_ece4_scriptengine --case ece4-scriptengine --config /path/to/ece4-toy-model-local.yml --state /path/to/local-study.json
+autolb run --case ece4-scriptengine --config /path/to/ece4-toy-model-local.yml --output-dir ./local-study
 ```
 
 ### Remote HPC (Slurm)
@@ -56,7 +57,7 @@ Slurm account, QoS, and partition. Each Slurm job requests one node and one CPU;
 model nodes and ranks are virtual.
 
 ```sh
-python -m src.cli.run_ece4_scriptengine --case ece4-scriptengine --config /path/to/ece4-toy-model-remote.yml --state /path/to/remote-study.json
+autolb run --case ece4-scriptengine --config /path/to/ece4-toy-model-remote.yml --output-dir ./remote-study
 ```
 
 ## Tests
